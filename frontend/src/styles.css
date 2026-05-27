@@ -1,0 +1,634 @@
+/* =============================================================================
+   Kristotal — design system
+   Author: Krisitan Jaksic (25253283) — individual submission
+   Aesthetic: refined editorial "finance journal". Warm paper, deep forest ink,
+   burnt-amber accents. Fraunces (display) + Hanken Grotesk (body) + Space Mono
+   (figures). All colours live in CSS variables for consistency.
+   ============================================================================= */
+
+:root {
+  --paper: #f3eee4;
+  --paper-card: #fbf8f1;
+  --ink: #1b2a23;
+  --ink-soft: #4c5a52;
+  --forest: #1f4d3a;
+  --forest-hover: #163a2b;
+  --amber: #bd6a2b;
+  --line: #e3dccd;
+  --danger: #a4382a;
+  --danger-soft: #f3e0dc;
+  --shadow: 0 18px 40px -24px rgba(27, 42, 35, 0.45);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  /* Layered radial washes give the flat paper some depth and atmosphere. */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% -10%, rgba(31, 77, 58, 0.08), transparent 45%),
+    radial-gradient(circle at 95% 0%, rgba(189, 106, 43, 0.07), transparent 40%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------------------- Layout -- */
+.app-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.app-loading {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- Navbar -- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.75rem;
+  background: rgba(251, 248, 241, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--forest);
+  color: var(--paper-card);
+  font-size: 1rem;
+}
+
+.brand-name {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 0.35rem;
+  margin-right: auto;
+}
+
+.navbar-links a {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navbar-links a:hover {
+  background: rgba(31, 77, 58, 0.08);
+  color: var(--forest);
+}
+
+.navbar-links a.active {
+  background: var(--forest);
+  color: var(--paper-card);
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.role-tag {
+  font-style: normal;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  background: var(--amber);
+  color: var(--paper-card);
+}
+
+/* ------------------------------------------------------------- Typography -- */
+.page-eyebrow,
+.auth-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.page-title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------- Buttons -- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.08s, background 0.15s, box-shadow 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--paper-card);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--forest-hover);
+  box-shadow: var(--shadow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.btn-small {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  background: rgba(31, 77, 58, 0.08);
+  color: var(--forest);
+}
+
+.btn-small:hover {
+  background: rgba(31, 77, 58, 0.16);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #ecccc6;
+}
+
+/* -------------------------------------------------------------- Auth pages -- */
+.auth-screen {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2.25rem;
+  box-shadow: var(--shadow);
+  animation: rise 0.5s ease both;
+}
+
+.auth-title {
+  margin: 0.3rem 0 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-form,
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+input,
+select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.12);
+}
+
+.auth-switch {
+  margin-top: 1.4rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.auth-switch a,
+.auth-card a {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 8px;
+  font-size: 0.87rem;
+  font-weight: 500;
+}
+
+/* -------------------------------------------------------------- Dashboard -- */
+.dashboard,
+.admin {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: rise 0.5s ease both;
+}
+
+.dashboard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.total-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.9rem 1.4rem;
+  background: var(--forest);
+  color: var(--paper-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.total-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.total-value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* The reusable expense form sits in a card. */
+.expense-form {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.expense-form h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------- Search -- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0 0.9rem;
+}
+
+.search-bar:focus-within {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.12);
+}
+
+.search-icon {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.75rem 0;
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------- Expense list -- */
+.expense-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.expense-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.expense-row:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  border-color: #d3cab6;
+}
+
+.expense-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.expense-category {
+  font-weight: 700;
+}
+
+.expense-desc {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-date {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.expense-amount {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.expense-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--paper-card);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.empty-state p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.empty-state span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------ Admin -- */
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab.active {
+  color: var(--forest);
+  border-bottom-color: var(--forest);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  background: rgba(31, 77, 58, 0.04);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.role-badge,
+.action-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+}
+
+.role-admin {
+  background: var(--amber);
+  color: var(--paper-card);
+}
+
+.role-user {
+  background: rgba(31, 77, 58, 0.12);
+  color: var(--forest);
+}
+
+.action-tag {
+  font-family: var(--font-mono);
+  background: rgba(27, 42, 35, 0.07);
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------- Motion -- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------- Responsive -- */
+@media (max-width: 640px) {
+  .page-title {
+    font-size: 1.9rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .expense-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "main amount"
+      "date actions";
+  }
+  .expense-main {
+    grid-area: main;
+  }
+  .expense-amount {
+    grid-area: amount;
+    text-align: right;
+  }
+  .expense-date {
+    grid-area: date;
+  }
+  .expense-actions {
+    grid-area: actions;
+    justify-content: flex-end;
+  }
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}

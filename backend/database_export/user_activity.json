@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "66400000000000000000c001",
+    "user_id": "66400000000000000000a002",
+    "username": "demo",
+    "action": "login",
+    "detail": "User logged in",
+    "timestamp": "2026-05-27T00:00:00Z"
+  },
+  {
+    "_id": "66400000000000000000c002",
+    "user_id": "66400000000000000000a002",
+    "username": "demo",
+    "action": "create_expense",
+    "detail": "Groceries: 42.5",
+    "timestamp": "2026-05-27T01:00:00Z"
+  }
+]
